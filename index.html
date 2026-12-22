@@ -748,7 +748,7 @@ async function savePdf(h,title){if(!h||pdfBusy)return;
     const canvas=await window.html2canvas(sheet,{scale:2,backgroundColor:'#ffffff',width:W,height:H,windowWidth:W,windowHeight:H,logging:false});
     const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
     pdf.addImage(canvas.toDataURL('image/jpeg',.95),'JPEG',0,0,297,210);
-    const fn=`짝꿍마스터_${cls}_${title||`${d.getMonth()+1}월${d.getDate()}일`}.pdf`.replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,'_');
+    const fn=`짝꿍마스터_${title&&title.includes(cls)?title:`${cls}_${title||`${d.getMonth()+1}월${d.getDate()}일`}`}.pdf`.replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,'_');
     pdf.save(fn);SFX.fanfare();cheer('자리표 PDF 완성! 출력해서 붙여 보자옹!');toast('PDF를 내려받았어요');
   }catch(err){oops('PDF를 만들지 못했어요','인터넷 연결을 확인하고 다시 눌러 주세요. 학교망에서 막혀 있을 수도 있어요.')}
   finally{sheet&&sheet.remove();pdfBusy=false}}
