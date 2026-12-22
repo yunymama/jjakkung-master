@@ -28,24 +28,15 @@
 2. **Source**를 `Deploy from a branch`, **Branch**를 `main` / `/ (root)`로 고르고 **Save**를 눌러요.
 3. 1~2분 뒤 `https://yunymama.github.io/jjakkung-master/` 주소로 열려요.
 
-## 2. Firebase 클라우드 저장 켜기
+## 2. Firebase 클라우드 저장
 
-`firebase-config.js`가 비어 있으면 앱은 그 브라우저에만 저장해요. 아래 순서대로 하면 Google 로그인으로 클라우드에 저장돼요.
+이 저장소는 Firebase 프로젝트 **jjakkung-master**에 이미 연결되어 있어요. (`firebase-config.js`)
 
-### ① 프로젝트와 웹 앱 만들기
-1. [Firebase 콘솔](https://console.firebase.google.com)에서 프로젝트를 만들어요. (짝꿍 마스터 전용 새 프로젝트를 추천해요.)
-2. 프로젝트 개요 → **웹 앱 추가(</>)** → 이름을 적고 등록해요.
-3. 나오는 `firebaseConfig` 값을 `firebase-config.js`의 같은 이름 칸에 붙여 넣어요.
+- 로그인: Google 로그인 (승인된 도메인 `yunymama.github.io`)
+- 데이터베이스: Cloud Firestore, 서울(`asia-northeast3`)
+- 보안 규칙: `firestore.rules`와 같은 내용이 게시되어 있어요.
 
-### ② Google 로그인 켜기
-1. **Authentication → 시작하기 → Sign-in method → Google**을 사용 설정해요.
-2. **Authentication → 설정 → 승인된 도메인**에 `yunymama.github.io`를 추가해요.
-
-### ③ Firestore 데이터베이스 만들기
-1. **Firestore Database → 데이터베이스 만들기** (위치: `asia-northeast3 (서울)` 추천, **프로덕션 모드**)
-2. **규칙** 탭에 `firestore.rules` 내용을 붙여 넣고 **게시**해요.
-
-> ⚠️ 이미 다른 앱(예: 타자연습, 음악 플레이어)에서 쓰던 Firebase 프로젝트를 그대로 쓴다면, 규칙 전체를 바꾸지 말고 `match /jjakkung/{uid} { ... }` 블록만 기존 규칙 안에 **추가**하세요. 통째로 바꾸면 다른 앱이 멈출 수 있어요.
+다른 Firebase 프로젝트로 바꾸고 싶다면 `firebase-config.js`의 값을 그 프로젝트의 웹 앱 설정으로 바꾸고, Google 로그인 사용 설정·승인된 도메인 추가·Firestore 생성·`firestore.rules` 게시를 해 주세요.
 
 ## 데이터는 어떻게 저장되나요?
 
