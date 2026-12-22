@@ -701,7 +701,7 @@ function renderResult(){const h=S.current;$('#resTitle').textContent=`짠! ${C()
   $('#scoreBars').innerHTML=rows.map(([a,b,p])=>`<div class="bar"><span>${a}</span><i><b style="width:${Math.round(p*100)}%"></b></i><span>${b}</span></div>`).join('');
   $('#praise').textContent='냥이: "'+praise(e.score)+'"';const d=new Date(h.date);$('#resDate').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2,'0')}분에 뽑은 자리예요.${h.edited?' (선생님이 직접 바꾼 자리가 있어요)':''}`;
   const sv=S.saved.find(x=>x.id===h.id);$('#savedTag').hidden=!sv;$('#saveName').value=sv?sv.title:defTitle(h);$('#saveBtn').textContent=sv?'이름 바꿔 저장':'저장하기'}
-function defTitle(h){const d=new Date(h.date);return `${d.getMonth()+1}월 ${C().name}`}
+function defTitle(h){const d=new Date(h.date);return `${C().name} ${d.getMonth()+1}월`}
 function saveCurrent(){const h=S.current;if(!h)return;let t=$('#saveName').value.trim();if(!t){oops('이름이 비어 있어요','저장할 자리 이름을 적어 주세요. 예: 1학기 1차 자리');return}
   const i=S.saved.findIndex(x=>x.id===h.id);const item=JSON.parse(JSON.stringify(h));item.title=t;item.savedAt=Date.now();
   if(i>=0){S.saved[i]=item;toast('저장한 자리를 고쳤어요')}else{if(S.saved.length>=50){oops('보관함이 꽉 찼어요','한 반에 자리는 50개까지 저장할 수 있어요. 안 쓰는 자리를 지워 주세요.');return}S.saved.unshift(item);SFX.fanfare();burstAt($('#saveBtn'),40);cheer(`'${t}' 저장 완료! 언제든 다시 꺼내 볼 수 있다옹!`)}
