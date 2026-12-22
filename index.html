@@ -216,12 +216,12 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
 .clsBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:12px 14px}
 .clsBar>b{font-size:14px;color:var(--mute);font-weight:600;padding-left:4px}
 .clsTabs{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 300px}
-.clsTabs button{min-height:40px;background:var(--soft);font-weight:500;color:var(--mute);border-radius:10px}
+.clsTabs button{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:40px;min-height:40px;background:var(--soft);font-weight:500;color:var(--mute);border-radius:10px}
 .clsTabs button.on{background:var(--main);color:var(--on);font-weight:700}
 .clsTabs button small{opacity:.7;font-size:12px;font-weight:500}
 .clsBar .acts{display:flex;gap:6px;flex-wrap:wrap}.clsBar .acts button{min-height:40px;font-size:14px}
 #clsForm{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap}#clsForm input{flex:1 1 200px}
-#clsChip{max-width:170px}#clsChip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#clsChip{max-width:200px}#clsChip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .saveRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.saveRow input{flex:1 1 180px}
 .savedTag{display:inline-flex;align-items:center;gap:4px;background:var(--tint);color:var(--main);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
 .svList li .m b small{font-weight:500;color:var(--mute);font-size:12px;margin-left:6px}
@@ -289,7 +289,7 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
     <b>우리 반</b>
     <div class="clsTabs" id="clsTabs" role="tablist" aria-label="반 고르기"></div>
     <div class="acts"><button id="clsAdd" class="pri"><span class="ip"></span>반 추가</button><button id="clsRen" class="ghost">이름 바꾸기</button><button id="clsDel" class="ghost danger">반 삭제</button></div>
-    <form id="clsForm" hidden autocomplete="off"><input id="clsName" maxlength="16" placeholder="반 이름 (예: 3학년 2반)" aria-label="반 이름"><button class="pri" type="submit" id="clsOk">만들기</button><button class="ghost" type="button" id="clsCancel">취소</button></form>
+    <form id="clsForm" hidden autocomplete="off"><input id="clsName" maxlength="30" placeholder="반 이름 (예: 3학년 2반 방과후 컴퓨터 A반)" aria-label="반 이름"><button class="pri" type="submit" id="clsOk">만들기</button><button class="ghost" type="button" id="clsCancel">취소</button></form>
   </div>
   <div class="sec-h"><h2 id="homeTitle">우리 반을 소개해 주세요</h2><p>학생 명단과 교실 모양을 정하면, 냥이가 공정하게 자리를 섞어 줄게요.</p></div>
   <div class="two">
@@ -399,7 +399,7 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
         <form class="saveRow" id="saveForm" autocomplete="off"><input id="saveName" maxlength="24" aria-label="저장할 자리 이름"><button class="pri" type="submit" id="saveBtn">저장하기</button></form>
         <h3 style="margin-top:22px">결과 자랑하기</h3>
         <p style="margin-top:0;color:var(--mute)">자리표와 공정 점수, 냥이의 칭찬 한마디를 복사해서 학급 알림장이나 메신저에 붙여 넣어요.</p>
-        <div class="row"><button id="copyBtn" class="pri"><span class="icp"></span>결과 텍스트 복사</button><button id="againBtn" class="ghost"><span class="ishuf"></span>다시 뽑기</button></div>
+        <div class="row"><button id="pdfBtn" class="pri"><span class="idl"></span>PDF로 저장</button><button id="copyBtn" class="ghost"><span class="icp"></span>결과 텍스트 복사</button><button id="againBtn" class="ghost"><span class="ishuf"></span>다시 뽑기</button></div>
         <p id="resDate" style="color:var(--mute);margin-bottom:0"></p>
       </div>
     </div>
@@ -453,7 +453,7 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
       <details><summary>2. 교실 모양 정하기</summary><p>줄 수와 한 줄 자리 수를 정해요. 두 자리씩 짝꿍 책상이 되고, 자리 수가 홀수면 마지막 자리는 혼자 앉는 책상이 돼요.</p></details>
       <details><summary>3. 공정 점수는 어떻게 매기나요?</summary><p>남녀 짝꿍이 가능한 만큼 섞였는지, 앞자리가 필요한 학생이 앞에 앉았는지, 지난번 짝과 겹치지 않았는지를 보고 100점 만점으로 계산해요. 냥이는 80번까지 다시 섞어 보고 가장 좋은 자리를 골라요.</p></details>
       <details><summary>4. 자리를 직접 바꾸고 싶어요</summary><p>결과 화면에서 바꿀 두 자리를 차례로 누르면 서로 바뀌어요. 빈자리를 누르면 그 자리로 옮겨 가요.</p></details>
-      <details><summary>5. 여러 반 관리 & 자리 저장</summary><p>메인 홈 맨 위에서 [반 추가]로 반을 만들고, 반 이름을 눌러 바꿔 가며 써요. 반마다 명단·교실 모양·기록이 따로 저장돼요. 결과 화면에서 이름을 붙여 [저장하기]를 누르면 [기록 & 통계]의 저장한 자리에서 다시 불러올 수 있어요.</p></details>
+      <details><summary>5. 여러 반 관리 & 자리 저장</summary><p>메인 홈 맨 위에서 [반 추가]로 반을 만들고, 반 이름을 눌러 바꿔 가며 써요. 반마다 명단·교실 모양·기록이 따로 저장돼요. 결과 화면에서 이름을 붙여 [저장하기]를 누르면 [기록 & 통계]의 저장한 자리에서 다시 불러올 수 있어요. [PDF로 저장]을 누르면 A4 가로 자리표 PDF가 내려받아져요.</p></details>
       <details><summary>6. 도토리와 나무</summary><p>자리뽑기, 할 일 완료, 뽀모도로 집중을 마치면 다람쥐가 도토리를 모아요. 5개마다 나무가 한 단계씩 자라고, 특별한 일을 해내면 뱃지를 받아요.</p></details>
     </div>
   </div>
@@ -503,10 +503,10 @@ const ic={
   reset:sv('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),copy:sv('<rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>'),
   shuf:sv('<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/>'),
   next:sv('<path d="m9 18 6-6-6-6"/>'),prev:sv('<path d="m15 18-6-6 6-6"/>'),trash:sv('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'),
-  check:sv('<path d="m5 12 5 5 9-10"/>'),x:sv('<path d="M6 6l12 12M18 6 6 18"/>'),
+  check:sv('<path d="m5 12 5 5 9-10"/>'),dl:sv('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/>'),x:sv('<path d="M6 6l12 12M18 6 6 18"/>'),
   eye:'<svg class="ey" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
 };
-const fillIcons=()=>{$$('.ip').forEach(e=>e.outerHTML=ic.plus);$$('.ishuf').forEach(e=>e.outerHTML=ic.shuf);$$('.inx').forEach(e=>e.outerHTML=ic.next);$$('.itr').forEach(e=>e.outerHTML=ic.trash);$$('.irs').forEach(e=>e.outerHTML=ic.reset);$$('.icp').forEach(e=>e.outerHTML=ic.copy)};
+const fillIcons=()=>{$$('.ip').forEach(e=>e.outerHTML=ic.plus);$$('.ishuf').forEach(e=>e.outerHTML=ic.shuf);$$('.inx').forEach(e=>e.outerHTML=ic.next);$$('.itr').forEach(e=>e.outerHTML=ic.trash);$$('.irs').forEach(e=>e.outerHTML=ic.reset);$$('.icp').forEach(e=>e.outerHTML=ic.copy);$$('.idl').forEach(e=>e.outerHTML=ic.dl)};
 const acornSVG=(s=22)=>`<svg width="${s}" height="${s}" viewBox="-10 -12 20 24"><ellipse cx="0" cy="4" rx="6.5" ry="7.5" fill="#c98a4b"/><path d="M-8 0Q0-9 8 0Z" fill="#7a4e2a"/><rect x="-1.2" y="-11" width="2.4" height="5" rx="1" fill="#7a4e2a"/></svg>`;
 const CAT=`<svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M13 30 15 7 29 19Z" fill="#ffd9a8" stroke="#4a3131" stroke-width="2.5" stroke-linejoin="round"/><path d="M51 30 49 7 35 19Z" fill="#ffd9a8" stroke="#4a3131" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 22 18 13 24 19Z" fill="#ffb3c1"/><path d="M47 22 46 13 40 19Z" fill="#ffb3c1"/><ellipse cx="32" cy="37" rx="22" ry="18.5" fill="#ffd9a8" stroke="#4a3131" stroke-width="2.5"/><path d="M26 22q6-4 12 0" stroke="#e8a86a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="35" r="3" fill="#4a3131"/><circle cx="40" cy="35" r="3" fill="#4a3131"/><circle cx="25" cy="34" r="1" fill="#fff"/><circle cx="41" cy="34" r="1" fill="#fff"/><ellipse cx="18.5" cy="42" rx="4" ry="2.5" fill="#ff9fb2" opacity=".7"/><ellipse cx="45.5" cy="42" rx="4" ry="2.5" fill="#ff9fb2" opacity=".7"/><path d="M30 40h4l-2 2.5z" fill="#ff7a93"/><path d="M28 44q2 2.5 4 0q2 2.5 4 0" stroke="#4a3131" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 38h7M9 43l6-2M56 38h-7M55 43l-6-2" stroke="#4a3131" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 
@@ -699,6 +699,41 @@ function shareText(h){const d=new Date(h.date),m=new Map(h.seats.map(s=>[s.r+'-'
   const sv=S.saved.find(x=>x.id===h.id);return `🐱 짝꿍 마스터 · ${C().name}${sv?' · '+sv.title:''} 자리 (${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()})\n⭐ 공정 점수: ${e.score}점\n남녀 짝꿍 ${e.mixed}/${e.possible} · 시야 배려 ${e.frontOk}/${e.frontN} · 지난 짝 겹침 ${e.repeats}쌍\n\n[칠판]\n${L.join('\n')}\n\n냥이 한마디: "${praise(e.score)}"\n오늘의 짝꿍, 내일의 자랑!`}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
 
+/* ---------- PDF 저장 ---------- */
+const PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+const loadJs=src=>new Promise((res,rej)=>{if([...document.scripts].some(s=>s.src===src))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)});
+let pdfBusy=false;
+async function savePdf(h,title){if(!h||pdfBusy)return;
+  if(window.claude||/claude|anthropic/.test(location.hostname)){modal({title:'여기서는 PDF를 내려받을 수 없어요',icon:'📄',body:'이 미리보기 화면은 파일 내려받기가 막혀 있어요. GitHub 사이트에서 열면 PDF로 저장할 수 있어요.<br><br><a href="https://yunymama.github.io/jjakkung-master/" target="_blank" rel="noopener">yunymama.github.io/jjakkung-master</a>'});return}
+  pdfBusy=true;toast('📄 PDF를 만들고 있어요…');
+  let sheet;
+  try{
+    await Promise.all(PDF_LIBS.map(loadJs));try{await document.fonts.ready}catch(e){}
+    const W=1123,H=794,d=new Date(h.date),e=h.ev,cls=C().name;
+    const ds=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
+    sheet=document.createElement('div');sheet.className='pdfSheet';
+    sheet.style.cssText=`position:fixed;left:-20000px;top:0;width:${W}px;height:${H}px;--card:#fff;--soft:#F3F0F0;--line:#E2DCDD;--ink:#1F1A1C;--mute:#6F666A;--bg:#fff;--board:#2E4A42`;
+    const seatH=Math.max(44,Math.min(92,(500-(h.rows-1)*12)/h.rows-8)),fs=Math.max(14,Math.min(24,seatH*.32));
+    sheet.innerHTML=`<style>.pdfSheet{background:#fff;color:#1F1A1C;padding:36px 48px 30px;display:flex;flex-direction:column;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+      .pdfSheet .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:2px solid var(--main);padding-bottom:12px;margin-bottom:18px}
+      .pdfSheet .ph small{display:block;color:var(--main);font-weight:700;font-size:15px;margin-bottom:4px}.pdfSheet .ph h1{font-size:32px;line-height:1.15;margin:0}
+      .pdfSheet .ph p{margin:4px 0 0;color:#6F666A;font-size:15px}.pdfSheet .sc{text-align:right;font-size:14px;color:#6F666A}.pdfSheet .sc b{display:block;font-size:34px;color:#1F1A1C;line-height:1}
+      .pdfSheet .board{width:50%;max-width:none;align-self:center;font-size:16px;margin:0 0 16px}.pdfSheet .room{flex:1;align-content:start}
+      .pdfSheet .seat{min-height:${seatH}px;font-size:${fs}px;border-style:solid}.pdfSheet .seat.empty{font-size:13px;border-style:dashed}.pdfSheet .seat .gt{font-size:12px}
+      .pdfSheet .pf{display:flex;justify-content:space-between;color:#6F666A;font-size:13px;border-top:1px solid #E2DCDD;padding-top:10px;margin-top:14px}</style>
+      <div class="ph"><div><small>🐱 짝꿍 마스터</small><h1>${esc(cls)} 자리표</h1><p>${title?esc(title)+' · ':''}${ds}</p></div><div class="sc"><b>${e.score}점</b>공정 점수</div></div>
+      <div class="board">칠판 (앞)</div><div class="room"></div>
+      <div class="pf"><span>학생 ${h.seats.length}명 · 남녀 짝꿍 ${e.mixed}/${e.possible} · 시야 배려 ${e.frontOk}/${e.frontN} · 지난 짝 겹침 ${e.repeats}쌍</span><span>오늘의 짝꿍, 내일의 자랑!</span></div>`;
+    document.body.appendChild(sheet);
+    buildRoom(sheet.querySelector('.room'),h.rows,h.cols,new Map(h.seats.map(s=>[s.r+'-'+s.c,s])));
+    const canvas=await window.html2canvas(sheet,{scale:2,backgroundColor:'#ffffff',width:W,height:H,windowWidth:W,windowHeight:H,logging:false});
+    const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    pdf.addImage(canvas.toDataURL('image/jpeg',.95),'JPEG',0,0,297,210);
+    const fn=`짝꿍마스터_${cls}_${title||`${d.getMonth()+1}월${d.getDate()}일`}.pdf`.replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,'_');
+    pdf.save(fn);SFX.fanfare();cheer('자리표 PDF 완성! 출력해서 붙여 보자옹!');toast('PDF를 내려받았어요');
+  }catch(err){oops('PDF를 만들지 못했어요','인터넷 연결을 확인하고 다시 눌러 주세요. 학교망에서 막혀 있을 수도 있어요.')}
+  finally{sheet&&sheet.remove();pdfBusy=false}}
+
 /* ---------- 기록 ---------- */
 function renderRecord(){const lv=level();$('#treeSvg').innerHTML=treeSVG(lv);$('#lvlName').textContent=`레벨 ${lv} · ${TREE[lv]}`;
   $('#lvlInfo').innerHTML=`${acornSVG(20)} 모은 도토리 <b>${S.acorns}</b>개`;const into=lv>=6?5:S.acorns%5;$('#lvlBar').style.width=(into/5*100)+'%';
@@ -706,13 +741,13 @@ function renderRecord(){const lv=level();$('#treeSvg').innerHTML=treeSVG(lv);$('
   const st=S.stats;$('#tiles').innerHTML=[['자리뽑기',st.draws,'번'],['할 일 완료',st.todos,'개'],['뽀모도로',st.poms,'번'],['룰렛',st.spins,'번'],['뱃지',S.badges.length,'/'+BADGES.length]].map(([a,b,c])=>`<div><b>${b}<small style="font-size:16px">${c}</small></b>${a}</div>`).join('');
   $('#badges').innerHTML=BADGES.map(b=>{const on=S.badges.includes(b.id);return `<div class="bd ${on?'':'lock'}"><span class="e">${b.e}</span><b>${b.n}</b>${b.d}</div>`}).join('');
   $('#svTitle').textContent=`${C().name} · 저장한 자리 (${S.saved.length})`;$('#histTitle').textContent=`${C().name} · 최근 뽑기 기록`;
-  $('#svList').innerHTML=S.saved.length?S.saved.map(h=>{const d=new Date(h.date);return `<li><div class="m"><b>${esc(h.title)}<small>${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</small></b>학생 ${h.seats.length}명 · 공정 점수 ${h.ev.score}점</div><button class="pri" data-s="load" data-id="${h.id}">불러오기</button><button class="ghost" data-s="copy" data-id="${h.id}" aria-label="텍스트 복사">${ic.copy}</button><button class="ghost" data-s="del" data-id="${h.id}" aria-label="저장한 자리 지우기">${ic.trash}</button></li>`}).join(''):'<li class="empty" style="display:block">아직 저장한 자리가 없어요. 결과 화면에서 [저장하기]를 눌러 보세요.</li>';
+  $('#svList').innerHTML=S.saved.length?S.saved.map(h=>{const d=new Date(h.date);return `<li><div class="m"><b>${esc(h.title)}<small>${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</small></b>학생 ${h.seats.length}명 · 공정 점수 ${h.ev.score}점</div><button class="pri" data-s="load" data-id="${h.id}">불러오기</button><button class="ghost" data-s="pdf" data-id="${h.id}" aria-label="PDF로 저장" title="PDF로 저장">${ic.dl}</button><button class="ghost" data-s="copy" data-id="${h.id}" aria-label="텍스트 복사">${ic.copy}</button><button class="ghost" data-s="del" data-id="${h.id}" aria-label="저장한 자리 지우기">${ic.trash}</button></li>`}).join(''):'<li class="empty" style="display:block">아직 저장한 자리가 없어요. 결과 화면에서 [저장하기]를 눌러 보세요.</li>';
   $('#hist').innerHTML=S.history.length?S.history.map((h,i)=>{const d=new Date(h.date);return `<li><div class="m"><b>${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}${i===0?' · 최신':''}</b>학생 ${h.seats.length}명 · 공정 점수 ${h.ev.score}점</div><button class="ghost" data-h="view" data-id="${h.id}">보기</button><button class="ghost" data-h="del" data-id="${h.id}" aria-label="기록 삭제">${ic.trash}</button></li>`}).join(''):'<li class="empty" style="display:block">아직 자리뽑기 기록이 없어요.</li>'}
 
 /* ---------- 반 관리 ---------- */
 let clsMode='';
 function renderCls(){const c=C();$('#clsChipN').textContent=c.name;
-  $('#clsTabs').innerHTML=S.classes.map(x=>`<button role="tab" data-cls="${x.id}" class="${x.id===c.id?'on':''}" aria-selected="${x.id===c.id}">${esc(x.name)} <small>${x.students.length}명</small></button>`).join('');
+  $('#clsTabs').innerHTML=S.classes.map(x=>`<button role="tab" title="${esc(x.name)}" data-cls="${x.id}" class="${x.id===c.id?'on':''}" aria-selected="${x.id===c.id}">${esc(x.name)} <small>${x.students.length}명</small></button>`).join('');
   $('#clsDel').disabled=S.classes.length<2;$('#homeTitle').textContent=`${c.name} 학생과 교실을 정해요`}
 function switchCls(id){if(id===S.cls)return;animTok++;animating=false;S.cls=id;save();SFX.pop();cheer(`${C().name}(으)로 왔다옹! 반가워!`);go(cur)}
 function openClsForm(mode){clsMode=mode;$('#clsForm').hidden=false;$('#clsName').value=mode==='ren'?C().name:'';$('#clsOk').textContent=mode==='ren'?'바꾸기':'만들기';$('#clsName').focus()}
@@ -820,6 +855,7 @@ function bind(){
   $('#saveForm').onsubmit=e=>{e.preventDefault();saveCurrent()};
   $('#svList').onclick=async e=>{const b=e.target.closest('button[data-s]');if(!b)return;const h=S.saved.find(x=>x.id===b.dataset.id);if(!h)return;
     if(b.dataset.s==='load'){S.current=JSON.parse(JSON.stringify(h));delete S.current.title;delete S.current.savedAt;save();toast(`'${h.title}'을(를) 불러왔어요`);go(2)}
+    else if(b.dataset.s==='pdf'){savePdf(h,h.title)}
     else if(b.dataset.s==='copy'){const t=shareText(h);if(await copyText(t))toast('자리표를 복사했어요');else modal({title:'직접 복사해 주세요',body:`<textarea rows="8" readonly style="font-size:14px">${esc(t)}</textarea>`})}
     else ask(`'${h.title}'을(를) 지울까요?`,'저장한 자리를 지우면 되돌릴 수 없어요.',()=>{S.saved=S.saved.filter(x=>x!==h);save();renderRecord()},'지우기')};
   $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['todo','pomo','roul'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.tab);if(b.dataset.tab==='roul')requestAnimationFrame(rlDraw)});
@@ -836,6 +872,7 @@ function bind(){
   $('#drawBtn').onclick=startDraw;$('#toResult').onclick=()=>go(2);
   $('#resRoom').onclick=e=>{const s=e.target.closest('.seat');if(s)swapSeat(s.dataset.k)};
   $('#againBtn').onclick=()=>{go(1);setTimeout(startDraw,300)};
+  $('#pdfBtn').onclick=()=>{const sv=S.saved.find(x=>x.id===S.current.id);savePdf(S.current,sv?sv.title:'')};
   $('#copyBtn').onclick=async()=>{const t=shareText(S.current);if(await copyText(t)){S.stats.copies++;save();burstAt($('#copyBtn'),40);toast('결과를 복사했어요! 원하는 곳에 붙여 넣으세요.');cheer('자랑하러 가자옹! 젤리 발바닥 하이파이브!');checkBadges()}else modal({title:'직접 복사해 주세요',body:`<textarea rows="8" readonly style="font-size:14px">${esc(t)}</textarea>`})};
   $('#hist').onclick=e=>{const b=e.target.closest('button[data-h]');if(!b)return;const h=S.history.find(x=>x.id===b.dataset.id);if(!h)return;
     if(b.dataset.h==='view'){S.current=JSON.parse(JSON.stringify(h));save();go(2)}else ask('이 기록을 지울까요?','지운 자리 기록은 되돌릴 수 없어요.',()=>{S.history=S.history.filter(x=>x!==h);if(S.current&&S.current.id===h.id)S.current=S.history[0]?JSON.parse(JSON.stringify(S.history[0])):null;save();renderRecord()},'지우기')};
