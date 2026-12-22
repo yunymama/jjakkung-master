@@ -248,6 +248,11 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
 .blkEdit .seat.blocked{color:var(--main);border-color:var(--main)}
 .blkHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
 
+/* pair mode */
+.pairRow{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px 0}
+.pairRow small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.pairRow .seg button{min-height:38px;padding:0 12px;font-size:14px}
+
 /* chrome */
 .pn{position:fixed;left:0;right:0;bottom:0;z-index:15;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
 .pn div{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:10px}
@@ -322,7 +327,7 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
       <h3>교실 모양 & 규칙</h3>
       <div class="stepper"><span>줄 수 (앞→뒤)</span><div><button data-st="rows" data-d="-1" aria-label="줄 줄이기">−</button><b id="vRows">5</b><button data-st="rows" data-d="1" aria-label="줄 늘리기">+</button></div></div>
       <div class="stepper"><span>한 줄 자리 수</span><div><button data-st="cols" data-d="-1" aria-label="자리 줄이기">−</button><b id="vCols">6</b><button data-st="cols" data-d="1" aria-label="자리 늘리기">+</button></div></div>
-      <label class="tog"><span class="jua">남녀 짝꿍 섞기<small>남학생·여학생이 짝이 되도록 먼저 묶어요</small></span><input type="checkbox" id="oMix"><i class="sw"></i></label>
+      <div class="pairRow"><span class="jua">짝꿍 성별 기준<small id="pairHint"></small></span><div class="seg" id="pairSeg" role="radiogroup" aria-label="짝꿍 성별 기준"><button type="button" data-p="any" role="radio">성별 무관</button><button type="button" data-p="mix" role="radio">남녀 짝꿍</button><button type="button" data-p="same" role="radio">동성 짝꿍</button></div></div>
       <label class="tog"><span class="jua">시야 배려 (앞자리 우선)<small>'앞' 표시 학생을 앞쪽 줄에 앉혀요</small></span><input type="checkbox" id="oFront"><i class="sw"></i></label>
       <div class="stepper" id="frStep"><span>앞자리로 칠 줄 수</span><div><button data-st="frontRows" data-d="-1" aria-label="앞줄 줄이기">−</button><b id="vFr">2</b><button data-st="frontRows" data-d="1" aria-label="앞줄 늘리기">+</button></div></div>
       <label class="tog"><span class="jua">지난 짝꿍 피하기<small>바로 전 자리뽑기의 짝과 겹치지 않게 해요</small></span><input type="checkbox" id="oAvoid"><i class="sw"></i></label>
@@ -465,7 +470,7 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
       <details open><summary>1. 학생 명단 넣기</summary><p>이름을 쓰고 성별(남/여/미정)을 고른 뒤 [넣기]를 눌러요. 눈이 불편하거나 앞자리가 필요한 학생은 '앞'을 켜 주세요. 여러 명은 '김민준 남 앞'처럼 한 줄에 한 명씩 적어 한꺼번에 넣을 수 있어요.</p></details>
       <details><summary>2. 교실 모양 정하기</summary><p>줄 수와 한 줄 자리 수를 정해요. 두 자리씩 짝꿍 책상이 되고, 자리 수가 홀수면 마지막 자리는 혼자 앉는 책상이 돼요.</p></details>
       <details><summary>2-1. 비울 자리 고르기</summary><p>메인 홈의 '비울 자리 고르기'에서 자리를 누르면 '비움'이 되어 아무도 앉지 않아요. 짝 책상의 한 자리를 비우면 옆자리는 혼자 앉는 자리가 돼요. 반마다 따로 기억해요.</p></details>
-      <details><summary>3. 공정 점수는 어떻게 매기나요?</summary><p>남녀 짝꿍이 가능한 만큼 섞였는지, 앞자리가 필요한 학생이 앞에 앉았는지, 지난번 짝과 겹치지 않았는지를 보고 100점 만점으로 계산해요. 냥이는 80번까지 다시 섞어 보고 가장 좋은 자리를 골라요.</p></details>
+      <details><summary>3. 공정 점수는 어떻게 매기나요?</summary><p>고른 짝꿍 성별 기준(남녀 짝꿍·동성 짝꿍)이 가능한 만큼 지켜졌는지, 앞자리가 필요한 학생이 앞에 앉았는지, 지난번 짝과 겹치지 않았는지를 보고 100점 만점으로 계산해요. 냥이는 80번까지 다시 섞어 보고 가장 좋은 자리를 골라요.</p></details>
       <details><summary>4. 자리를 직접 바꾸고 싶어요</summary><p>결과 화면에서 바꿀 두 자리를 차례로 누르면 서로 바뀌어요. 빈자리를 누르면 그 자리로 옮겨 가요.</p></details>
       <details><summary>5. 여러 반 관리 & 자리 저장</summary><p>메인 홈 맨 위에서 [반 추가]로 반을 만들고, 반 이름을 눌러 바꿔 가며 써요. 반마다 명단·교실 모양·기록이 따로 저장돼요. 결과 화면에서 이름을 붙여 [저장하기]를 누르면 [기록 & 통계]의 저장한 자리에서 다시 불러올 수 있어요. [PDF로 저장]을 누르면 A4 가로 자리표 PDF가 내려받아져요.</p></details>
       <details><summary>6. 도토리와 나무</summary><p>자리뽑기, 할 일 완료, 뽀모도로 집중을 마치면 다람쥐가 도토리를 모아요. 5개마다 나무가 한 단계씩 자라고, 특별한 일을 해내면 뱃지를 받아요.</p></details>
@@ -489,7 +494,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY='jjakkung-master-v1';
 const DEF_RL=['발표하기','칭찬 한마디','노래 한 소절','퀴즈 내기','박수 세 번','통과!'];
-const newClass=name=>({id:uid(),name,students:[],rows:5,cols:6,opt:{mix:true,front:true,frontRows:2,avoid:true},history:[],current:null,saved:[],blocked:[]});
+const newClass=name=>({id:uid(),name,students:[],rows:5,cols:6,opt:{pair:'mix',front:true,frontRows:2,avoid:true},history:[],current:null,saved:[],blocked:[]});
 const CK=['students','rows','cols','opt','history','current','saved','blocked'];
 const blk=()=>new Set((S.blocked||[]).filter(k=>{const[r,c]=k.split('-').map(Number);return r<S.rows&&c<S.cols}));
 const frontOpen=(rows,cols,fr,B)=>{let n=0;for(let r=0;r<Math.min(fr,rows);r++)for(let c=0;c<cols;c++)if(!B.has(r+'-'+c))n++;return n};
@@ -503,7 +508,7 @@ function boot(d){
   if(!Array.isArray(d.classes)||!d.classes.length){const c=newClass('우리 반');CK.forEach(k=>{if(d[k]!==undefined)c[k]=d[k]});d.classes=[c];d.cls=c.id}
   CK.forEach(k=>delete d[k]);
   S=Object.assign(DEF(),d);S.stats=Object.assign(DEF().stats,S.stats||{});
-  S.classes.forEach(c=>{const n=newClass(c.name||'우리 반');Object.keys(n).forEach(k=>{if(c[k]===undefined)c[k]=n[k]});c.opt=Object.assign(newClass('').opt,c.opt)});
+  S.classes.forEach(c=>{const n=newClass(c.name||'우리 반');Object.keys(n).forEach(k=>{if(c[k]===undefined)c[k]=n[k]});c.opt=c.opt||{};if(!c.opt.pair)c.opt.pair=c.opt.mix===false?'any':'mix';delete c.opt.mix;c.opt=Object.assign(newClass('').opt,c.opt)});
   if(!S.classes.some(c=>c.id===S.cls))S.cls=S.classes[0].id;
   attach();
 }
@@ -612,7 +617,7 @@ function renderHome(){
   $('#stuCount').textContent=S.students.length+'명';
   $('#stuList').innerHTML=S.students.length?S.students.map(s=>`<li class="stu"><span class="nm" title="${esc(s.name)}">${esc(s.name)}</span><button data-a="g" data-id="${s.id}" class="g${s.g}" aria-label="${esc(s.name)} 성별 바꾸기">${s.g==='M'?'남':s.g==='F'?'여':'미정'}</button><button data-a="f" data-id="${s.id}" class="${s.front?'fon':''}" aria-label="${esc(s.name)} 앞자리 배려" aria-pressed="${!!s.front}">앞</button><button data-a="del" data-id="${s.id}" aria-label="${esc(s.name)} 빼기">${ic.x}</button></li>`).join(''):`<li class="empty" style="grid-column:1/-1">아직 학생이 없어요. 이름을 넣거나 [예시 명단 넣기]를 눌러 보세요!</li>`;
   $('#vRows').textContent=S.rows;$('#vCols').textContent=S.cols;$('#vFr').textContent=S.opt.frontRows;
-  $('#oMix').checked=S.opt.mix;$('#oFront').checked=S.opt.front;$('#oAvoid').checked=S.opt.avoid;$('#frStep').hidden=!S.opt.front;
+  $$('#pairSeg button').forEach(b=>{const on=b.dataset.p===S.opt.pair;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});$('#pairHint').textContent=PAIR_HINT[S.opt.pair];$('#oFront').checked=S.opt.front;$('#oAvoid').checked=S.opt.avoid;$('#frStep').hidden=!S.opt.front;
   const B=blk(),N=S.students.length,C=S.rows*S.cols-B.size;$('#sumS').textContent=N;$('#sumC').textContent=C;$('#sumE').textContent=Math.max(0,C-N);
   const w=$('#capWarn');const fN=S.students.filter(s=>s.front).length,fC=frontOpen(S.rows,S.cols,S.opt.frontRows,B);
   if(N>C){w.hidden=false;w.textContent=`자리가 ${N-C}개 모자라요! 줄 수나 자리 수를 늘리거나 비운 자리를 줄여 주세요.`}
@@ -639,11 +644,17 @@ function deskList(rows,cols){const d=[];for(let r=0;r<rows;r++){let c=0;while(c<
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 const pk=(a,b)=>[a,b].sort().join('|');
 function pairSet(h){const set=new Set();if(!h)return set;const m=new Map(h.seats.map(s=>[s.r+'-'+s.c,s.name]));deskList(h.rows,h.cols).forEach(d=>{if(d.cs.length===2){const a=m.get(d.r+'-'+d.cs[0]),b=m.get(d.r+'-'+d.cs[1]);if(a&&b)set.add(pk(a,b))}});return set}
+const PAIR_HINT={any:'성별과 상관없이 무작위로 짝을 지어요',mix:'남학생·여학생이 짝이 되도록 먼저 묶어요',same:'남학생끼리, 여학생끼리 짝이 되도록 묶어요'};
+const pairMode=o=>o.pair||(o.mix===false?'any':'mix');
+const PAIR_LABEL={any:'성별 무관',mix:'남녀 짝꿍',same:'동성 짝꿍'};
+const gLine=h=>{const m=pairMode(h.opt),e=h.ev;return m==='any'?'짝꿍 성별 무관':`${PAIR_LABEL[m]} ${e.mixed}/${e.possible}`};
 function trySeat(st,desks,opt){
   const P=desks.filter(d=>d.cs.length===2).length,nPairs=Math.min(P,Math.floor(st.length/2));
   let B=shuffle(st.filter(s=>s.g==='M')),G=shuffle(st.filter(s=>s.g==='F')),O=shuffle(st.filter(s=>!s.g)),units=[];
-  if(opt.mix)while(units.length<nPairs&&B.length&&G.length)units.push([B.pop(),G.pop()]);
-  const pool=shuffle([...B,...G,...O]);
+  const mode=pairMode(opt);let pool;
+  if(mode==='mix'){while(units.length<nPairs&&B.length&&G.length)units.push([B.pop(),G.pop()]);pool=shuffle([...B,...G,...O])}
+  else if(mode==='same'){const ch=a=>{const r=[];for(let i=0;i+1<a.length;i+=2)r.push([a[i],a[i+1]]);return r};const same=shuffle([...ch(B),...ch(G),...ch(O)]);units=same.slice(0,nPairs);const used=new Set(units.flat());pool=shuffle(st.filter(s=>!used.has(s)))}
+  else pool=shuffle([...B,...G,...O]);
   while(units.length<nPairs)units.push([pool.pop(),pool.pop()]);
   units=units.map(u=>Math.random()<.5?u:[u[1],u[0]]);
   const singles=pool.map(s=>[s]);
@@ -659,12 +670,12 @@ function trySeat(st,desks,opt){
     const cs=u.length===1&&d.cs.length===2?[d.cs[Math.random()*2|0]]:d.cs;
     u.forEach((s,k)=>out.push({r:d.r,c:cs[k],name:s.name,g:s.g,front:!!s.front}))}
   return out}
-function evalSeat(h,last){const m=new Map(h.seats.map(s=>[s.r+'-'+s.c,s]));let pairs=0,mixed=0,repeats=0;
-  deskList(h.rows,h.cols).forEach(d=>{if(d.cs.length===2){const a=m.get(d.r+'-'+d.cs[0]),b=m.get(d.r+'-'+d.cs[1]);if(a&&b){pairs++;if(a.g&&b.g&&a.g!==b.g)mixed++;if(last.has(pk(a.name,b.name)))repeats++}}});
+function evalSeat(h,last){const m=new Map(h.seats.map(s=>[s.r+'-'+s.c,s]));let pairs=0,mixed=0,repeats=0;const mode=pairMode(h.opt);
+  deskList(h.rows,h.cols).forEach(d=>{if(d.cs.length===2){const a=m.get(d.r+'-'+d.cs[0]),b=m.get(d.r+'-'+d.cs[1]);if(a&&b){pairs++;if(a.g&&b.g&&(mode==='same'?a.g===b.g:a.g!==b.g))mixed++;if(last.has(pk(a.name,b.name)))repeats++}}});
   const o=h.opt,fronts=h.seats.filter(s=>s.front),frontOk=fronts.filter(s=>s.r<o.frontRows).length;
-  const nM=h.seats.filter(s=>s.g==='M').length,nF=h.seats.filter(s=>s.g==='F').length,possible=Math.min(nM,nF,pairs);
-  const mixS=!o.mix||!possible?1:Math.min(1,mixed/possible),cap=Math.min(fronts.length,frontOpen(h.rows,h.cols,o.frontRows,new Set(h.blocked||[]))),frS=!o.front||!cap?1:Math.min(1,frontOk/cap),repS=!o.avoid||!pairs?1:1-repeats/pairs;
-  return{pairs,mixed,possible,repeats,frontN:fronts.length,frontOk,score:Math.round(100*(.35*mixS+.35*frS+.3*repS)),pen:(o.avoid?repeats*10:0)+(o.front?(fronts.length-frontOk)*5:0)+(o.mix?(possible-mixed)*3:0)}}
+  const nM=h.seats.filter(s=>s.g==='M').length,nF=h.seats.filter(s=>s.g==='F').length,possible=mode==='same'?Math.min(pairs,Math.floor(nM/2)+Math.floor(nF/2)):Math.min(nM,nF,pairs);
+  const mixS=mode==='any'||!possible?1:Math.min(1,mixed/possible),cap=Math.min(fronts.length,frontOpen(h.rows,h.cols,o.frontRows,new Set(h.blocked||[]))),frS=!o.front||!cap?1:Math.min(1,frontOk/cap),repS=!o.avoid||!pairs?1:1-repeats/pairs;
+  return{pairs,mixed,possible,repeats,frontN:fronts.length,frontOk,score:Math.round(100*(.35*mixS+.35*frS+.3*repS)),pen:(o.avoid?repeats*10:0)+(o.front?(fronts.length-frontOk)*5:0)+(mode!=='any'?Math.max(0,possible-mixed)*3:0)}}
 function makeSeating(){
   const st=S.students,B=blk(),N=st.length,C=S.rows*S.cols-B.size;
   if(!N){oops('학생이 없어요','메인 홈에서 학생 명단을 먼저 넣어 주세요!');return null}
@@ -697,7 +708,7 @@ function praise(sc){return sc>=100?'완벽해! 이건 세상에서 제일 공정
 let selK=null;
 function renderResult(){const h=S.current;$('#resTitle').textContent=`짠! ${C().name} 새 자리`;$('#resEmpty').hidden=!!h;$('#resArea').hidden=!h;if(!h)return;selK=null;
   buildRoom($('#resRoom'),h.rows,h.cols,new Map(h.seats.map(s=>[s.r+'-'+s.c,s])),'',new Set(h.blocked||[]));const e=h.ev;$('#scoreN').textContent=e.score;$('.big').style.setProperty('--p',e.score);
-  const rows=[['남녀 짝꿍',h.opt.mix?`${e.mixed}/${e.possible}`:'끔',h.opt.mix&&e.possible?e.mixed/e.possible:1],['시야 배려',h.opt.front?`${e.frontOk}/${e.frontN}`:'끔',h.opt.front&&e.frontN?e.frontOk/e.frontN:1],['지난 짝 피하기',h.opt.avoid?`겹침 ${e.repeats}`:'끔',h.opt.avoid&&e.pairs?1-e.repeats/e.pairs:1]];
+  const pm=pairMode(h.opt),rows=[[PAIR_LABEL[pm],pm==='any'?'무관':`${e.mixed}/${e.possible}`,pm!=='any'&&e.possible?e.mixed/e.possible:1],['시야 배려',h.opt.front?`${e.frontOk}/${e.frontN}`:'끔',h.opt.front&&e.frontN?e.frontOk/e.frontN:1],['지난 짝 피하기',h.opt.avoid?`겹침 ${e.repeats}`:'끔',h.opt.avoid&&e.pairs?1-e.repeats/e.pairs:1]];
   $('#scoreBars').innerHTML=rows.map(([a,b,p])=>`<div class="bar"><span>${a}</span><i><b style="width:${Math.round(p*100)}%"></b></i><span>${b}</span></div>`).join('');
   $('#praise').textContent='냥이: "'+praise(e.score)+'"';const d=new Date(h.date);$('#resDate').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2,'0')}분에 뽑은 자리예요.${h.edited?' (선생님이 직접 바꾼 자리가 있어요)':''}`;
   const sv=S.saved.find(x=>x.id===h.id);$('#savedTag').hidden=!sv;$('#saveName').value=sv?sv.title:defTitle(h);$('#saveBtn').textContent=sv?'이름 바꿔 저장':'저장하기'}
@@ -715,7 +726,7 @@ function swapSeat(k){const h=S.current;if((h.blocked||[]).includes(k)){toast('�
   [r1+'-'+c1,r2+'-'+c2].forEach(q=>$(`#resRoom .seat[data-k="${q}"]`)?.classList.add('rev'))}
 function shareText(h){const d=new Date(h.date),m=new Map(h.seats.map(s=>[s.r+'-'+s.c,s.name])),e=h.ev,L=[];
   for(let r=0;r<h.rows;r++)L.push(`${r+1}줄: `+deskList(h.rows,h.cols).filter(x=>x.r===r).map(x=>x.cs.map(c=>m.get(r+'-'+c)||'(빈자리)').join('·')).join(' | '));
-  const sv=S.saved.find(x=>x.id===h.id);return `🐱 짝꿍 마스터 · ${C().name}${sv?' · '+sv.title:''} 자리 (${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()})\n⭐ 공정 점수: ${e.score}점\n남녀 짝꿍 ${e.mixed}/${e.possible} · 시야 배려 ${e.frontOk}/${e.frontN} · 지난 짝 겹침 ${e.repeats}쌍\n\n[칠판]\n${L.join('\n')}\n\n냥이 한마디: "${praise(e.score)}"\n오늘의 짝꿍, 내일의 자랑!`}
+  const sv=S.saved.find(x=>x.id===h.id);return `🐱 짝꿍 마스터 · ${C().name}${sv?' · '+sv.title:''} 자리 (${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()})\n⭐ 공정 점수: ${e.score}점\n${gLine(h)} · 시야 배려 ${e.frontOk}/${e.frontN} · 지난 짝 겹침 ${e.repeats}쌍\n\n[칠판]\n${L.join('\n')}\n\n냥이 한마디: "${praise(e.score)}"\n오늘의 짝꿍, 내일의 자랑!`}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
 
 /* ---------- PDF 저장 ---------- */
@@ -742,7 +753,7 @@ async function savePdf(h,title){if(!h||pdfBusy)return;
       .pdfSheet .pf{display:flex;justify-content:space-between;color:#6F666A;font-size:13px;border-top:1px solid #E2DCDD;padding-top:10px;margin-top:14px}</style>
       <div class="ph"><div><small>🐱 짝꿍 마스터</small><h1>${esc(cls)} 자리표</h1><p>${title?esc(title)+' · ':''}${ds}</p></div><div class="sc"><b>${e.score}점</b>공정 점수</div></div>
       <div class="board">칠판 (앞)</div><div class="room"></div>
-      <div class="pf"><span>학생 ${h.seats.length}명 · 남녀 짝꿍 ${e.mixed}/${e.possible} · 시야 배려 ${e.frontOk}/${e.frontN} · 지난 짝 겹침 ${e.repeats}쌍</span><span>오늘의 짝꿍, 내일의 자랑!</span></div>`;
+      <div class="pf"><span>학생 ${h.seats.length}명 · ${gLine(h)} · 시야 배려 ${e.frontOk}/${e.frontN} · 지난 짝 겹침 ${e.repeats}쌍</span><span>오늘의 짝꿍, 내일의 자랑!</span></div>`;
     document.body.appendChild(sheet);
     buildRoom(sheet.querySelector('.room'),h.rows,h.cols,new Map(h.seats.map(s=>[s.r+'-'+s.c,s])),'',new Set(h.blocked||[]));
     const canvas=await window.html2canvas(sheet,{scale:2,backgroundColor:'#ffffff',width:W,height:H,windowWidth:W,windowHeight:H,logging:false});
@@ -864,8 +875,9 @@ function bind(){
     if(b.dataset.a==='g')s.g=s.g===''?'M':s.g==='M'?'F':'';else if(b.dataset.a==='f')s.front=!s.front;else S.students=S.students.filter(x=>x!==s);save();renderHome()};
   $$('[data-st]').forEach(b=>b.onclick=()=>{const k=b.dataset.st,d=+b.dataset.d;if(k==='frontRows')S.opt.frontRows=Math.max(1,Math.min(3,S.opt.frontRows+d));else if(k==='rows')S.rows=Math.max(1,Math.min(8,S.rows+d));else S.cols=Math.max(2,Math.min(8,S.cols+d));
     if((k==='rows'&&(S.rows===8||S.rows===1)&&d)||(k==='cols'&&(S.cols===8||S.cols===2)))toast(k==='rows'?'줄 수는 1~8줄까지 정할 수 있어요':'한 줄 자리는 2~8개까지 정할 수 있어요');save();renderHome()});
-  [['oMix','mix'],['oFront','front'],['oAvoid','avoid']].forEach(([id,k])=>$('#'+id).onchange=e=>{S.opt[k]=e.target.checked;save();renderHome()});
+  [['oFront','front'],['oAvoid','avoid']].forEach(([id,k])=>$('#'+id).onchange=e=>{S.opt[k]=e.target.checked;save();renderHome()});
   $('#goPlay').onclick=()=>go(1);
+  $('#pairSeg').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;S.opt.pair=b.dataset.p;save();renderHome();cheer(`${PAIR_LABEL[S.opt.pair]}(으)로 정했다옹!`)};
   $('#blkRoom').onclick=e=>{const s=e.target.closest('.seat');if(s)toggleBlk(s.dataset.k)};
   $('#blkRoom').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('seat')){e.preventDefault();toggleBlk(e.target.dataset.k)}};
   $('#blkClear').onclick=()=>{S.blocked=[];save();renderHome();toast('비운 자리를 모두 되돌렸어요')};
