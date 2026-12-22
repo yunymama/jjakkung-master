@@ -241,6 +241,13 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
 .cl-st{font-size:14px;color:var(--mute);margin:4px 0 12px}.cl-st.err{color:#D92D4B}
 #cloudBox p{margin:0 0 10px}
 
+/* blocked seats */
+.seat.blocked{background:repeating-linear-gradient(45deg,var(--soft) 0 6px,transparent 6px 12px);border:1px dashed var(--mute);color:var(--mute);font-size:12px;font-weight:600;opacity:.85}
+.blkEdit .seat{cursor:pointer;font-size:12px;font-weight:500;color:var(--mute);border-style:solid}
+.blkEdit .seat:hover{border-color:var(--main);color:var(--main)}
+.blkEdit .seat.blocked{color:var(--main);border-color:var(--main)}
+.blkHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+
 /* chrome */
 .pn{position:fixed;left:0;right:0;bottom:0;z-index:15;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
 .pn div{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:10px}
@@ -322,6 +329,12 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
       <div class="sum"><div><b id="sumS">0</b>학생</div><div><b id="sumC">0</b>자리</div><div><b id="sumE">0</b>빈자리</div></div>
       <div id="capWarn" class="warn" hidden></div>
     </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="blkHead"><h3 style="margin:0">비울 자리 고르기 <span id="blkN" class="chip" style="min-height:28px;font-size:13px;padding:0 10px">0개</span></h3><button id="blkClear" class="ghost" style="min-height:40px;font-size:14px">모두 되돌리기</button></div>
+    <p style="margin:6px 0 14px;color:var(--mute);font-size:14px">자리를 누르면 '비움'이 돼요. 고장 난 책상, 선생님 책상 옆, 쓰지 않는 자리처럼 아무도 앉지 않을 자리를 골라 주세요. 다시 누르면 풀려요.</p>
+    <div class="board">칠판 (앞)</div>
+    <div id="blkRoom" class="room blkEdit"></div>
   </div>
   <div class="cta"><button class="pri" id="goPlay"><span class="ishuf"></span>자리 뽑으러 가기</button></div>
 
@@ -451,6 +464,7 @@ body:is([data-pal=dark],[data-pal=night],[data-pal=forestN]) .treeCard{backgroun
       <h3>도움말</h3>
       <details open><summary>1. 학생 명단 넣기</summary><p>이름을 쓰고 성별(남/여/미정)을 고른 뒤 [넣기]를 눌러요. 눈이 불편하거나 앞자리가 필요한 학생은 '앞'을 켜 주세요. 여러 명은 '김민준 남 앞'처럼 한 줄에 한 명씩 적어 한꺼번에 넣을 수 있어요.</p></details>
       <details><summary>2. 교실 모양 정하기</summary><p>줄 수와 한 줄 자리 수를 정해요. 두 자리씩 짝꿍 책상이 되고, 자리 수가 홀수면 마지막 자리는 혼자 앉는 책상이 돼요.</p></details>
+      <details><summary>2-1. 비울 자리 고르기</summary><p>메인 홈의 '비울 자리 고르기'에서 자리를 누르면 '비움'이 되어 아무도 앉지 않아요. 짝 책상의 한 자리를 비우면 옆자리는 혼자 앉는 자리가 돼요. 반마다 따로 기억해요.</p></details>
       <details><summary>3. 공정 점수는 어떻게 매기나요?</summary><p>남녀 짝꿍이 가능한 만큼 섞였는지, 앞자리가 필요한 학생이 앞에 앉았는지, 지난번 짝과 겹치지 않았는지를 보고 100점 만점으로 계산해요. 냥이는 80번까지 다시 섞어 보고 가장 좋은 자리를 골라요.</p></details>
       <details><summary>4. 자리를 직접 바꾸고 싶어요</summary><p>결과 화면에서 바꿀 두 자리를 차례로 누르면 서로 바뀌어요. 빈자리를 누르면 그 자리로 옮겨 가요.</p></details>
       <details><summary>5. 여러 반 관리 & 자리 저장</summary><p>메인 홈 맨 위에서 [반 추가]로 반을 만들고, 반 이름을 눌러 바꿔 가며 써요. 반마다 명단·교실 모양·기록이 따로 저장돼요. 결과 화면에서 이름을 붙여 [저장하기]를 누르면 [기록 & 통계]의 저장한 자리에서 다시 불러올 수 있어요. [PDF로 저장]을 누르면 A4 가로 자리표 PDF가 내려받아져요.</p></details>
@@ -475,8 +489,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY='jjakkung-master-v1';
 const DEF_RL=['발표하기','칭찬 한마디','노래 한 소절','퀴즈 내기','박수 세 번','통과!'];
-const newClass=name=>({id:uid(),name,students:[],rows:5,cols:6,opt:{mix:true,front:true,frontRows:2,avoid:true},history:[],current:null,saved:[]});
-const CK=['students','rows','cols','opt','history','current','saved'];
+const newClass=name=>({id:uid(),name,students:[],rows:5,cols:6,opt:{mix:true,front:true,frontRows:2,avoid:true},history:[],current:null,saved:[],blocked:[]});
+const CK=['students','rows','cols','opt','history','current','saved','blocked'];
+const blk=()=>new Set((S.blocked||[]).filter(k=>{const[r,c]=k.split('-').map(Number);return r<S.rows&&c<S.cols}));
+const frontOpen=(rows,cols,fr,B)=>{let n=0;for(let r=0;r<Math.min(fr,rows);r++)for(let c=0;c<cols;c++)if(!B.has(r+'-'+c))n++;return n};
 const DEF=()=>{const c=newClass('우리 반');return{classes:[c],cls:c.id,todos:[],acorns:0,stats:{draws:0,todos:0,poms:0,spins:0,copies:0,perfect:0},badges:[],pal:'coral',sound:true,roulette:DEF_RL.slice(),rlRemove:false,bg:'',bgAuto:false,updatedAt:0}};
 const C=()=>S.classes.find(c=>c.id===S.cls)||S.classes[0];
 function attach(){CK.forEach(k=>{delete S[k];Object.defineProperty(S,k,{get:()=>C()[k],set:v=>{C()[k]=v},enumerable:false,configurable:true})})}
@@ -597,13 +613,16 @@ function renderHome(){
   $('#stuList').innerHTML=S.students.length?S.students.map(s=>`<li class="stu"><span class="nm" title="${esc(s.name)}">${esc(s.name)}</span><button data-a="g" data-id="${s.id}" class="g${s.g}" aria-label="${esc(s.name)} 성별 바꾸기">${s.g==='M'?'남':s.g==='F'?'여':'미정'}</button><button data-a="f" data-id="${s.id}" class="${s.front?'fon':''}" aria-label="${esc(s.name)} 앞자리 배려" aria-pressed="${!!s.front}">앞</button><button data-a="del" data-id="${s.id}" aria-label="${esc(s.name)} 빼기">${ic.x}</button></li>`).join(''):`<li class="empty" style="grid-column:1/-1">아직 학생이 없어요. 이름을 넣거나 [예시 명단 넣기]를 눌러 보세요!</li>`;
   $('#vRows').textContent=S.rows;$('#vCols').textContent=S.cols;$('#vFr').textContent=S.opt.frontRows;
   $('#oMix').checked=S.opt.mix;$('#oFront').checked=S.opt.front;$('#oAvoid').checked=S.opt.avoid;$('#frStep').hidden=!S.opt.front;
-  const N=S.students.length,C=S.rows*S.cols;$('#sumS').textContent=N;$('#sumC').textContent=C;$('#sumE').textContent=Math.max(0,C-N);
-  const w=$('#capWarn');const fN=S.students.filter(s=>s.front).length,fC=S.opt.frontRows*S.cols;
-  if(N>C){w.hidden=false;w.textContent=`자리가 ${N-C}개 모자라요! 줄 수나 자리 수를 늘려 주세요.`}
+  const B=blk(),N=S.students.length,C=S.rows*S.cols-B.size;$('#sumS').textContent=N;$('#sumC').textContent=C;$('#sumE').textContent=Math.max(0,C-N);
+  const w=$('#capWarn');const fN=S.students.filter(s=>s.front).length,fC=frontOpen(S.rows,S.cols,S.opt.frontRows,B);
+  if(N>C){w.hidden=false;w.textContent=`자리가 ${N-C}개 모자라요! 줄 수나 자리 수를 늘리거나 비운 자리를 줄여 주세요.`}
   else if(S.opt.front&&fN>fC){w.hidden=false;w.textContent=`앞자리가 필요한 학생(${fN}명)이 앞쪽 자리(${fC}개)보다 많아요. 앞줄 수를 늘려 주세요.`}
   else w.hidden=true;
   $$('#addG button').forEach(b=>b.classList.toggle('on',b.dataset.g===addG));
+  renderBlk();
 }
+function renderBlk(){const B=blk(),el=$('#blkRoom');buildRoom(el,S.rows,S.cols,null,'',B);el.querySelectorAll('.seat').forEach(s=>{if(!B.has(s.dataset.k)){const[r,c]=s.dataset.k.split('-').map(Number);s.textContent=`${r+1}줄 ${c+1}`}s.setAttribute('role','button');s.tabIndex=0;s.setAttribute('aria-pressed',B.has(s.dataset.k))});$('#blkN').textContent=B.size+'개';$('#blkClear').disabled=!B.size}
+function toggleBlk(k){const B=blk();if(B.has(k))B.delete(k);else{if(S.rows*S.cols-B.size-1<=0){oops('자리가 하나도 없어요','모든 자리를 비울 수는 없어요.');return}B.add(k)}S.blocked=[...B];save();SFX.pop();renderHome()}
 function addStudent(name,g,front,quiet){name=name.trim().replace(/\s+/g,' ');
   if(!name){if(!quiet)oops('이름이 비어 있어요','학생 이름을 먼저 적어 주세요!');return false}
   if(name.length>10){if(!quiet)oops('이름이 너무 길어요','이름은 10글자까지 넣을 수 있어요.');return false}
@@ -644,27 +663,27 @@ function evalSeat(h,last){const m=new Map(h.seats.map(s=>[s.r+'-'+s.c,s]));let p
   deskList(h.rows,h.cols).forEach(d=>{if(d.cs.length===2){const a=m.get(d.r+'-'+d.cs[0]),b=m.get(d.r+'-'+d.cs[1]);if(a&&b){pairs++;if(a.g&&b.g&&a.g!==b.g)mixed++;if(last.has(pk(a.name,b.name)))repeats++}}});
   const o=h.opt,fronts=h.seats.filter(s=>s.front),frontOk=fronts.filter(s=>s.r<o.frontRows).length;
   const nM=h.seats.filter(s=>s.g==='M').length,nF=h.seats.filter(s=>s.g==='F').length,possible=Math.min(nM,nF,pairs);
-  const mixS=!o.mix||!possible?1:Math.min(1,mixed/possible),cap=Math.min(fronts.length,o.frontRows*h.cols),frS=!o.front||!cap?1:Math.min(1,frontOk/cap),repS=!o.avoid||!pairs?1:1-repeats/pairs;
+  const mixS=!o.mix||!possible?1:Math.min(1,mixed/possible),cap=Math.min(fronts.length,frontOpen(h.rows,h.cols,o.frontRows,new Set(h.blocked||[]))),frS=!o.front||!cap?1:Math.min(1,frontOk/cap),repS=!o.avoid||!pairs?1:1-repeats/pairs;
   return{pairs,mixed,possible,repeats,frontN:fronts.length,frontOk,score:Math.round(100*(.35*mixS+.35*frS+.3*repS)),pen:(o.avoid?repeats*10:0)+(o.front?(fronts.length-frontOk)*5:0)+(o.mix?(possible-mixed)*3:0)}}
 function makeSeating(){
-  const st=S.students,N=st.length,C=S.rows*S.cols;
+  const st=S.students,B=blk(),N=st.length,C=S.rows*S.cols-B.size;
   if(!N){oops('학생이 없어요','메인 홈에서 학생 명단을 먼저 넣어 주세요!');return null}
-  if(N>C){oops('자리가 모자라요',`학생은 ${N}명인데 자리는 ${C}개예요. 메인 홈에서 줄 수나 자리 수를 늘려 주세요.`);return null}
-  const desks=deskList(S.rows,S.cols),last=pairSet(S.history[0]),opt={...S.opt};let best=null;
-  for(let t=0;t<80;t++){const h={rows:S.rows,cols:S.cols,opt,seats:trySeat(st,desks,opt)};const ev=evalSeat(h,last);if(!best||ev.pen<best.ev.pen||(ev.pen===best.ev.pen&&ev.score>best.ev.score))best={h,ev};if(ev.pen===0)break}
+  if(N>C){oops('자리가 모자라요',`학생은 ${N}명인데 앉을 수 있는 자리는 ${C}개예요. 메인 홈에서 줄 수·자리 수를 늘리거나 비운 자리를 줄여 주세요.`);return null}
+  const desks=deskList(S.rows,S.cols).map(d=>({...d,cs:d.cs.filter(c=>!B.has(d.r+'-'+c))})).filter(d=>d.cs.length),last=pairSet(S.history[0]),opt={...S.opt},blocked=[...B];let best=null;
+  for(let t=0;t<80;t++){const h={rows:S.rows,cols:S.cols,opt,blocked,seats:trySeat(st,desks,opt)};const ev=evalSeat(h,last);if(!best||ev.pen<best.ev.pen||(ev.pen===best.ev.pen&&ev.score>best.ev.score))best={h,ev};if(ev.pen===0)break}
   return{id:uid(),date:Date.now(),...best.h,ev:best.ev}}
 
 /* ---------- 교실 그리기 ---------- */
 function fillSeat(el,s){if(s){el.className='seat filled'+(s.g?' g'+s.g:'');el.innerHTML=`<span>${esc(s.name)}</span>${s.g?`<i class="gt">${s.g==='M'?'남':'여'}</i>`:''}${s.front?ic.eye:''}`}else{el.className='seat empty';el.textContent='빈자리'}}
-function buildRoom(el,rows,cols,map,ph){el.style.setProperty('--cols',cols);el.innerHTML=deskList(rows,cols).map(d=>`<div class="desk ${d.cs.length===2?'d2':''}">${d.cs.map(c=>`<div class="seat" data-k="${d.r}-${c}">${ph||''}</div>`).join('')}</div>`).join('');if(map)el.querySelectorAll('.seat').forEach(s=>fillSeat(s,map.get(s.dataset.k)))}
+function buildRoom(el,rows,cols,map,ph,B){B=B||new Set();el.style.setProperty('--cols',cols);el.innerHTML=deskList(rows,cols).map(d=>`<div class="desk ${d.cs.length===2?'d2':''}">${d.cs.map(c=>{const k=d.r+'-'+c;return B.has(k)?`<div class="seat blocked" data-k="${k}" data-b="1">✕ 비움</div>`:`<div class="seat" data-k="${k}">${ph||''}</div>`}).join('')}</div>`).join('');if(map)el.querySelectorAll('.seat:not([data-b])').forEach(s=>fillSeat(s,map.get(s.dataset.k)))}
 
 /* ---------- 플레이 ---------- */
 function renderPlay(){const none=!S.students.length;$('#playEmpty').hidden=!none;$('#playArea').hidden=none;if(none||animating)return;
-  buildRoom($('#playRoom'),S.rows,S.cols,null,'?');$('#revBar').style.width='0%';$('#toResult').hidden=true;$('#drawBtn').disabled=false;
-  $('#playSub').textContent=`학생 ${S.students.length}명 · 자리 ${S.rows*S.cols}개. 버튼을 누르면 냥이가 자리를 마구 섞어요!`}
+  buildRoom($('#playRoom'),S.rows,S.cols,null,'?',blk());$('#revBar').style.width='0%';$('#toResult').hidden=true;$('#drawBtn').disabled=false;
+  $('#playSub').textContent=`학생 ${S.students.length}명 · 앉을 자리 ${S.rows*S.cols-blk().size}개${blk().size?` (비운 자리 ${blk().size}개)`:''}. 버튼을 누르면 냥이가 자리를 마구 섞어요!`}
 async function startDraw(){if(animating)return;const res=makeSeating();if(!res)return;const tok=++animTok;animating=true;
-  const room=$('#playRoom');buildRoom(room,res.rows,res.cols,null,'?');$('#drawBtn').disabled=true;$('#toResult').hidden=true;$('#revBar').style.width='0%';
-  cheer('두근두근… 냥이가 열심히 섞는 중이다옹!');const cells=[...room.querySelectorAll('.seat')],names=S.students.map(s=>s.name),t0=performance.now(),dur=RM()?150:1700;
+  const room=$('#playRoom');buildRoom(room,res.rows,res.cols,null,'?',new Set(res.blocked));$('#drawBtn').disabled=true;$('#toResult').hidden=true;$('#revBar').style.width='0%';
+  cheer('두근두근… 냥이가 열심히 섞는 중이다옹!');const cells=[...room.querySelectorAll('.seat:not([data-b])')],names=S.students.map(s=>s.name),t0=performance.now(),dur=RM()?150:1700;
   while(performance.now()-t0<dur){if(tok!==animTok)return;cells.forEach(c=>{c.className='seat spin';c.textContent=names[Math.random()*names.length|0]});SFX.tick();await sleep(85)}
   cells.forEach(c=>{c.className='seat';c.textContent=''});
   const map=new Map(res.seats.map(s=>[s.r+'-'+s.c,s]));
@@ -677,7 +696,7 @@ function praise(sc){return sc>=100?'완벽해! 이건 세상에서 제일 공정
 /* ---------- 결과 ---------- */
 let selK=null;
 function renderResult(){const h=S.current;$('#resTitle').textContent=`짠! ${C().name} 새 자리`;$('#resEmpty').hidden=!!h;$('#resArea').hidden=!h;if(!h)return;selK=null;
-  buildRoom($('#resRoom'),h.rows,h.cols,new Map(h.seats.map(s=>[s.r+'-'+s.c,s])));const e=h.ev;$('#scoreN').textContent=e.score;$('.big').style.setProperty('--p',e.score);
+  buildRoom($('#resRoom'),h.rows,h.cols,new Map(h.seats.map(s=>[s.r+'-'+s.c,s])),'',new Set(h.blocked||[]));const e=h.ev;$('#scoreN').textContent=e.score;$('.big').style.setProperty('--p',e.score);
   const rows=[['남녀 짝꿍',h.opt.mix?`${e.mixed}/${e.possible}`:'끔',h.opt.mix&&e.possible?e.mixed/e.possible:1],['시야 배려',h.opt.front?`${e.frontOk}/${e.frontN}`:'끔',h.opt.front&&e.frontN?e.frontOk/e.frontN:1],['지난 짝 피하기',h.opt.avoid?`겹침 ${e.repeats}`:'끔',h.opt.avoid&&e.pairs?1-e.repeats/e.pairs:1]];
   $('#scoreBars').innerHTML=rows.map(([a,b,p])=>`<div class="bar"><span>${a}</span><i><b style="width:${Math.round(p*100)}%"></b></i><span>${b}</span></div>`).join('');
   $('#praise').textContent='냥이: "'+praise(e.score)+'"';const d=new Date(h.date);$('#resDate').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2,'0')}분에 뽑은 자리예요.${h.edited?' (선생님이 직접 바꾼 자리가 있어요)':''}`;
@@ -687,7 +706,7 @@ function saveCurrent(){const h=S.current;if(!h)return;let t=$('#saveName').value
   const i=S.saved.findIndex(x=>x.id===h.id);const item=JSON.parse(JSON.stringify(h));item.title=t;item.savedAt=Date.now();
   if(i>=0){S.saved[i]=item;toast('저장한 자리를 고쳤어요')}else{if(S.saved.length>=50){oops('보관함이 꽉 찼어요','한 반에 자리는 50개까지 저장할 수 있어요. 안 쓰는 자리를 지워 주세요.');return}S.saved.unshift(item);SFX.fanfare();burstAt($('#saveBtn'),40);cheer(`'${t}' 저장 완료! 언제든 다시 꺼내 볼 수 있다옹!`)}
   save();renderResult();checkBadges()}
-function swapSeat(k){const h=S.current;if(!selK){selK=k;$(`#resRoom .seat[data-k="${k}"]`).classList.add('sel');SFX.pop();return}
+function swapSeat(k){const h=S.current;if((h.blocked||[]).includes(k)){toast('비운 자리에는 앉힐 수 없어요');return}if(!selK){selK=k;$(`#resRoom .seat[data-k="${k}"]`).classList.add('sel');SFX.pop();return}
   if(selK===k){selK=null;renderResult();return}
   const [r1,c1]=selK.split('-').map(Number),[r2,c2]=k.split('-').map(Number);const a=h.seats.find(s=>s.r===r1&&s.c===c1),b=h.seats.find(s=>s.r===r2&&s.c===c2);
   if(!a&&!b){selK=null;renderResult();return}
@@ -725,7 +744,7 @@ async function savePdf(h,title){if(!h||pdfBusy)return;
       <div class="board">칠판 (앞)</div><div class="room"></div>
       <div class="pf"><span>학생 ${h.seats.length}명 · 남녀 짝꿍 ${e.mixed}/${e.possible} · 시야 배려 ${e.frontOk}/${e.frontN} · 지난 짝 겹침 ${e.repeats}쌍</span><span>오늘의 짝꿍, 내일의 자랑!</span></div>`;
     document.body.appendChild(sheet);
-    buildRoom(sheet.querySelector('.room'),h.rows,h.cols,new Map(h.seats.map(s=>[s.r+'-'+s.c,s])));
+    buildRoom(sheet.querySelector('.room'),h.rows,h.cols,new Map(h.seats.map(s=>[s.r+'-'+s.c,s])),'',new Set(h.blocked||[]));
     const canvas=await window.html2canvas(sheet,{scale:2,backgroundColor:'#ffffff',width:W,height:H,windowWidth:W,windowHeight:H,logging:false});
     const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
     pdf.addImage(canvas.toDataURL('image/jpeg',.95),'JPEG',0,0,297,210);
@@ -847,6 +866,9 @@ function bind(){
     if((k==='rows'&&(S.rows===8||S.rows===1)&&d)||(k==='cols'&&(S.cols===8||S.cols===2)))toast(k==='rows'?'줄 수는 1~8줄까지 정할 수 있어요':'한 줄 자리는 2~8개까지 정할 수 있어요');save();renderHome()});
   [['oMix','mix'],['oFront','front'],['oAvoid','avoid']].forEach(([id,k])=>$('#'+id).onchange=e=>{S.opt[k]=e.target.checked;save();renderHome()});
   $('#goPlay').onclick=()=>go(1);
+  $('#blkRoom').onclick=e=>{const s=e.target.closest('.seat');if(s)toggleBlk(s.dataset.k)};
+  $('#blkRoom').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('seat')){e.preventDefault();toggleBlk(e.target.dataset.k)}};
+  $('#blkClear').onclick=()=>{S.blocked=[];save();renderHome();toast('비운 자리를 모두 되돌렸어요')};
   $('#clsTabs').onclick=e=>{const b=e.target.closest('[data-cls]');if(b)switchCls(b.dataset.cls)};
   $('#clsChip').onclick=()=>{go(0);setTimeout(()=>$('#clsTabs .on')?.focus(),300)};
   $('#clsAdd').onclick=()=>openClsForm('add');$('#clsRen').onclick=()=>openClsForm('ren');$('#clsCancel').onclick=()=>{$('#clsForm').hidden=true};
